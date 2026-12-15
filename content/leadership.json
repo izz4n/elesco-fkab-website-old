@@ -1,0 +1,65 @@
+{
+  "executiveCouncil": [
+    {
+      "role": "President",
+      "focus": "Council Direction",
+      "summary": "Leads ELESCO's overall direction, student representation and alignment with FKAB expectations.",
+      "responsibilities": ["Strategic direction", "Faculty communication", "Council accountability"]
+    },
+    {
+      "role": "Vice President",
+      "focus": "Operations",
+      "summary": "Supports internal coordination and keeps council execution consistent across programs and committees.",
+      "responsibilities": ["Operations coordination", "Committee support", "Program follow-up"]
+    },
+    {
+      "role": "Secretary",
+      "focus": "Governance",
+      "summary": "Maintains records, documentation, meeting flow and official communication structure.",
+      "responsibilities": ["Documentation", "Meeting records", "Administrative continuity"]
+    },
+    {
+      "role": "Treasurer",
+      "focus": "Finance",
+      "summary": "Manages financial records, budget planning and responsible use of council resources.",
+      "responsibilities": ["Budget tracking", "Financial records", "Resource planning"]
+    }
+  ],
+  "executiveCommittees": [
+    {
+      "name": "Media & Publicity",
+      "category": "Communications",
+      "summary": "Handles announcements, public-facing updates, brand consistency and social media communication."
+    },
+    {
+      "name": "Technical",
+      "category": "Engineering Development",
+      "summary": "Supports technical workshops, engineering exposure, project culture and practical learning activities."
+    },
+    {
+      "name": "Welfare",
+      "category": "Student Support",
+      "summary": "Maintains student care initiatives, feedback channels and community wellbeing programs."
+    },
+    {
+      "name": "Protocol",
+      "category": "Event Standards",
+      "summary": "Coordinates formal program flow, ceremonies, logistics and official event representation."
+    },
+    {
+      "name": "Sponsorship",
+      "category": "External Relations",
+      "summary": "Builds sponsor communication, collaboration proposals and partner relationship support."
+    },
+    {
+      "name": "Academic",
+      "category": "Learning Support",
+      "summary": "Supports peer learning, academic programs, student resources and study-related initiatives."
+    },
+    {
+      "name": "Multimedia",
+      "category": "Digital Content",
+      "summary": "Produces event visuals, media assets, gallery documentation and multimedia records."
+    }
+  ]
+}

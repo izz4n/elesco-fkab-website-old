@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EPEXS 2026 - Event Concluded | ELESCO FKAB USIM</title>
+
+    <meta name="theme-color" content="#071B4D" />
+    <link rel="icon" type="image/png" href="assets/fkab-favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="assets/fkab-favicon/favicon.svg" />
+    <link rel="shortcut icon" href="assets/fkab-favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/fkab-favicon/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Elesco" />
+    <link rel="manifest" href="assets/fkab-favicon/site.webmanifest" />
+
+    <meta
+      name="description"
+      content="Official conclusion portal for EPEXS 2026 (Engineering Project Exhibition &amp; Symposium) organized by ELESCO, Faculty of Engineering &amp; Built Environment, Universiti Sains Islam Malaysia."
+    />
+    <meta
+      name="keywords"
+      content="EPEXS 2026, ELESCO, Engineering Project Exhibition, FKAB, USIM, FYP, Capstone, Electrical Engineering, Electronic Engineering"
+    />
+    <link rel="canonical" href="https://elesco-usim.netlify.app/epexs-2026.html" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ELESCO FKAB USIM" />
+    <meta property="og:title" content="EPEXS 2026 - Event Concluded | ELESCO FKAB USIM" />
+    <meta
+      property="og:description"
+      content="Official conclusion portal for EPEXS 2026 (Engineering Project Exhibition &amp; Symposium) organized by ELESCO FKAB USIM."
+    />
+    <meta property="og:url" content="https://elesco-usim.netlify.app/epexs-2026.html" />
+    <meta
+      property="og:image"
+      content="https://elesco-usim.netlify.app/assets/LOGO_ELESCO_FKAB.svg"
+    />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="EPEXS 2026 - Event Concluded | ELESCO FKAB USIM" />
+    <meta
+      name="twitter:description"
+      content="Official conclusion portal for EPEXS 2026 organized by ELESCO FKAB USIM."
+    />
+    <meta
+      name="twitter:image"
+      content="https://elesco-usim.netlify.app/assets/LOGO_ELESCO_FKAB.svg"
+    />
+
+    <link rel="preload" href="assets/LOGO_ELESCO_FKAB.svg" as="image" fetchpriority="high" />
+    <link rel="stylesheet" href="styles.css" />
+
+    <style>
+        :root {
+            --primary-blue: #003366; /* Elesco Dark Blue */
+            --primary-blue-hover: #002244;
+            --accent-gold: #d4af37;
+            --bg-color: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-main: #2d3748;
+            --text-muted: #5c6b82;
+            --border-light: #e2e8f0;
+            --success-green: #28a745;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: clip;
+        }
+
+        /* --- Header Navigation Styling (Matches Main Site Template) --- */
+        .site-header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .site-header .brand {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--primary-blue);
+        }
+
+        .site-header .brand img {
+            border-radius: 50%;
+        }
+
+        .site-header .brand span {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .site-header .brand strong { font-size: 1.2rem; letter-spacing: 1px; }
+        .site-header .brand small { font-size: 0.8rem; color: var(--text-muted); opacity: 1; }
+
+        .nav-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            min-height: 44px;
+            padding: 0;
+            background: none;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 22px;
+            height: 2.5px;
+            margin: 0;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+        }
+
+        .site-nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        .site-nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            opacity: 1;
+            transition: color 0.2s ease;
+        }
+
+        .site-nav a:hover,
+        .site-nav a:focus-visible { color: var(--primary-blue); }
+
+        /* --- Main Layout Container --- */
+        .main-wrapper {
+            flex: 1;
+            overflow-x: clip;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 3rem auto;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        /* Banner Wrapper */
+        .form-banner-wrapper {
+            width: 100%;
+            position: relative;
+            background-color: #e2e8f0;
+        }
+
+        .form-banner-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            aspect-ratio: 1280 / 344;
+            object-fit: cover;
+        }
+
+        /* Banner Placeholder Fallback */
+        .image-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #edf2f7;
+            border: 2px dashed #cbd5e0;
+            color: #718096;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
+            box-sizing: border-box;
+            width: 100%;
+            aspect-ratio: 1280 / 344;
+        }
+
+        /* Concluded Header Banner */
+        .concluded-header-bg {
+            background: linear-gradient(135deg, var(--primary-blue), #002244);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: #ffffff;
+            position: relative;
+        }
+
+        .concluded-header-bg .status-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .concluded-header-bg h1 {
+            max-width: none;
+            margin: 0 0 0.8rem 0;
+            color: #ffffff;
+            font-size: 2rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .concluded-header-bg p {
+            color: rgba(255, 255, 255, 0.88);
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Content Body */
+        .content-body {
+            padding: 3rem 2.5rem;
+        }
+
+        .announcement-card {
+            background-color: #f8fafc;
+            border-left: 5px solid var(--primary-blue);
+            border-radius: 8px;
+            padding: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .announcement-card h2 {
+            margin-top: 0;
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            line-height: 1.3;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .announcement-card h2 svg {
+            flex-shrink: 0;
+        }
+
+        .announcement-card p {
+            color: var(--text-main);
+            margin-top: 0.9rem;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .announcement-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+            margin: 2rem 0 2.5rem 0;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-blue);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Action Buttons Area */
+        .actions-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 0.95rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+            width: 100%;
+            max-width: 440px;
+            box-sizing: border-box;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .btn svg {
+            flex-shrink: 0;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(0, 51, 102, 0.25);
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus-visible {
+            background-color: var(--primary-blue-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 51, 102, 0.35);
+        }
+
+        .btn-secondary {
+            background-color: #ffffff;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover,
+        .btn-secondary:focus-visible {
+            background-color: #f0f4f8;
+            transform: translateY(-2px);
+        }
+
+        /* Archive Note */
+        .archive-note {
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 1080px) {
+            .site-header { padding: 0.85rem 1rem; }
+            .nav-toggle { display: inline-flex; }
+            .site-nav {
+                position: fixed;
+                top: var(--header-height);
+                right: 0;
+                left: 0;
+                display: none;
+                flex-direction: column;
+                gap: 0;
+                padding: 0.75rem 1rem 1rem;
+                background: #ffffff;
+                border-bottom: 1px solid var(--border-light);
+                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+            }
+            .nav-open .site-nav {
+                display: flex;
+                opacity: 1;
+                pointer-events: auto;
+                transform: none;
+            }
+            .site-nav a {
+                display: flex;
+                align-items: center;
+                min-height: 44px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container { margin: 1.5rem 1rem; }
+            .content-body { padding: 2rem 1.25rem; }
+            .announcement-card { padding: 1.35rem; }
+            .concluded-header-bg { padding: 2.25rem 1.25rem; }
+            .concluded-header-bg h1 { font-size: 1.5rem; }
+            .footer-affiliation img { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header" aria-label="Primary navigation">
+      <a aria-label="ELESCO home" class="brand" href="index.html">
+        <img
+          class="logo brand-logo"
+          src="assets/LOGO_ELESCO_FKAB.svg"
+          width="56"
+          height="56"
+          alt="ELESCO official logo"
+          decoding="async"
+          fetchpriority="high"
+        />
+        <span>
+          <strong>ELESCO</strong>
+          <small>FKAB &bull; USIM</small>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="site-navigation"
+      >
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+
+      <nav id="site-navigation" class="site-nav" aria-label="Website sections">
+        <a href="index.html#about">About</a>
+        <a href="index.html#leadership">Leadership</a>
+        <a href="index.html#activities">Programs</a>
+        <a href="index.html">Home</a>
+        <a href="index.html#gallery">Gallery</a>
+        <a href="index.html#news">News</a>
+        <a href="index.html#partners">Partners</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="main-wrapper" id="main-content" tabindex="-1">
+        <div class="container">
+            <!-- Header Banner Graphic -->
+            <div class="form-banner-wrapper">
+                <img
+                    class="form-banner-image"
+                    src="assets/epexs-banner-2.jpg"
+                    alt="EPEXS 2026 Event Banner"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="image-placeholder" style="display: none;">
+                    ENGINEERING PROJECT EXHIBITION AND SYMPOSIUM 2026 (EPEXS 2026)
+                </div>
+            </div>
+
+            <!-- Concluded Title Block -->
+            <div class="concluded-header-bg">
+                <span class="status-badge">Official Notice</span>
+                <h1>ENGINEERING PROJECT EXHIBITION AND SYMPOSIUM 2026</h1>
+                <p>EPEXS 2026 Has Officially Concluded!</p>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-body">
+
+                <div class="announcement-card">
+                    <h2>
+                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        Thank You to All Participants &amp; Industry Evaluators
+                    </h2>
+                    <p>
+                        The <strong>Electrical &amp; Electronic Student Council (ELESCO)</strong>, in collaboration with the <strong>Faculty of Engineering and Built Environment (FKAB), Universiti Sains Islam Malaysia (USIM)</strong>, extends our deepest gratitude to all Industry Jurors, USIM Academic Panels, visitors, and student researchers for making <strong>EPEXS 2026</strong> a resounding success.
+                    </p>
+                    <p>
+                        The evaluation session is now closed, and final marks across FYP EE, FYP EL, Capstone EE, and Capstone EL have been securely compiled for the official awards ceremony.
+                    </p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">30+</div>
+                        <div class="stat-label">Engineering Projects</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Project Categories</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Evaluator Panels</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Evaluations Completed</div>
+                    </div>
+                </div>
+
+                <div class="actions-container">
+                    <!-- Button redirecting to archive-epexs-2026.html -->
+                    <a class="btn btn-primary" href="archive-epexs-2026.html">
+                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        View Archived Evaluation Form [archive-epexs-2026.html]
+                    </a>
+
+                    <!-- Return Home Button -->
+                    <a class="btn btn-secondary" href="index.html">
+                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                        Return to ELESCO Homepage
+                    </a>
+
+                    <p class="archive-note">
+                        Want to test the interactive evaluation form interface? Click above to access the archived version.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <img
+          class="logo footer-elesco"
+          src="assets/LOGO_ELESCO_FKAB.svg"
+          width="80"
+          height="80"
+          alt="ELESCO official logo"
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <strong>ELESCO</strong>
+          <p>Electrical &amp; Electronic Student Council</p>
+          <p>Faculty of Engineering &amp; Built Environment, Universiti Sains Islam Malaysia</p>
+        </div>
+      </div>
+      <div class="footer-affiliation">
+        <img
+          class="logo fk-logo"
+          src="assets/LOGO_USIM_FKAB.svg"
+          width="360"
+          height="70"
+          alt="Faculty of Engineering and Built Environment, USIM logo"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#leadership">Leadership</a>
+        <a href="index.html#activities">Programs</a>
+        <a href="index.html#gallery">Gallery</a>
+        <a href="index.html#news">News</a>
+        <a href="index.html#partners">Partners</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="footer-socials" aria-label="Official social links">
+        <a href="https://www.instagram.com/elescousim" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@elescousim" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+      <p class="copyright">Copyright 2026 ELESCO FKAB USIM. All rights reserved.</p>
+    </footer>
+
+    <script>
+      (function () {
+        const toggle = document.querySelector('.nav-toggle');
+        const nav = document.getElementById('site-navigation');
+        if (!toggle || !nav) return;
+
+        function setOpen(open, restoreFocus) {
+          document.body.classList.toggle('nav-open', open);
+          toggle.setAttribute('aria-expanded', String(open));
+          toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+          if (open) {
+            const firstLink = nav.querySelector('a');
+            if (firstLink) firstLink.focus();
+          } else if (restoreFocus) {
+            toggle.focus();
+          }
+        }
+
+        toggle.addEventListener('click', () => setOpen(!document.body.classList.contains('nav-open'), false));
+        nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false, false)));
+        window.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
+            setOpen(false, true);
+          }
+        });
+      })();
+    </script>
+</body>
+</html>

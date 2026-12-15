@@ -1,0 +1,22 @@
+{
+  "albums": [
+    {
+      "title": "Technical Programs",
+      "category": "Workshops & Learning",
+      "dateLabel": "Album category",
+      "caption": "A future album category for technical workshops, labs, talks and hands-on engineering activities."
+    },
+    {
+      "title": "Community Activities",
+      "category": "Student Community",
+      "dateLabel": "Album category",
+      "caption": "A future album category for welfare programs, student gatherings and community-building activities."
+    },
+    {
+      "title": "Industry & Professional Engagement",
+      "category": "Collaborations",
+      "dateLabel": "Album category",
+      "caption": "A future album category for industrial visits, professional body engagement and partner programs."
+    }
+  ]
+}

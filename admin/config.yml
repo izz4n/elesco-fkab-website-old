@@ -1,0 +1,451 @@
+# ELESCO FKAB USIM — Sveltia CMS Configuration (/admin)
+# Mapped strictly to the Step 2 verified content/*.json & script.js contract.
+
+backend:
+  name: github
+  repo: iqbalshahrul2705-dev/elesco-fkab-website-v2
+  branch: main
+  # Step 5 Live Authentication Placeholder (Cloudflare Worker GitHub OAuth Proxy):
+  # Enable after completing Step 4 Worker deployment:
+  # auth_type: additions
+  # base_url: https://elesco-cms-auth.<your-subdomain>.workers.dev
+
+publish_mode: editorial_workflow
+
+site_url: https://elesco-usim.netlify.app
+display_url: https://elesco-usim.netlify.app
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+slug:
+  encoding: "ascii"
+  clean_accents: true
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 1024000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2048
+          height: 2048
+        svg:
+          optimize: true
+
+collections:
+  # 1. PROGRAMS & ACTIVITIES (content/programs.json -> items[])
+  - name: "programs"
+    label: "Program & Aktiviti / Programs"
+    description: "Urus bengkel teknikal, ceramah industri, lawatan, pertandingan, dan aktiviti komuniti ELESCO."
+    files:
+      - name: "programs_file"
+        label: "Senarai Program & Aktiviti (Programs List)"
+        file: "content/programs.json"
+        fields:
+          - label: "Senarai Program / Program Items"
+            label_singular: "Program"
+            name: "items"
+            widget: "list"
+            summary: "{{title}} ({{category}})"
+            minimize_collapsed: false
+            fields:
+              - label: "Nama Program / Program Title"
+                name: "title"
+                widget: "string"
+                required: true
+                hint: "Contoh: Embedded PCB Design Bootcamp atau Technical Workshops."
+              - label: "Kategori / Category"
+                name: "category"
+                widget: "string"
+                required: true
+                hint: "Contoh: Skill Development, Industry Engagement, Student Challenge."
+              - label: "Ringkasan Program / Summary"
+                name: "summary"
+                widget: "text"
+                required: true
+                hint: "Penerangan ringkas 1-2 ayat mengenai objektif dan pengisian program."
+              - label: "Status Program / Status"
+                name: "status"
+                widget: "select"
+                required: false
+                default: ""
+                hint: "Pilihan lencana status pada kad program (biarkan kosong untuk kad kategori umum)."
+                options:
+                  - label: "Tiada Lencana / No Badge"
+                    value: ""
+                  - label: "Akan Datang / Upcoming"
+                    value: "Upcoming"
+                  - label: "Pendaftaran Dibuka / Open"
+                    value: "Open"
+                  - label: "Sedang Berlangsung / Ongoing"
+                    value: "Ongoing"
+                  - label: "Selesai / Completed"
+                    value: "Completed"
+              - label: "Tarikh atau Tempoh / Date Label"
+                name: "dateLabel"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Contoh: 24 Okt 2026 atau Semester 1 2026/2027."
+              - label: "Lokasi / Location"
+                name: "location"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Contoh: Makmal Elektronik FKAB 2 atau Dewan Kuliah Utama."
+              - label: "Poster Program / Poster Image"
+                name: "image"
+                widget: "image"
+                required: false
+                hint: "Pilihan. Muat naik imej melintang (nisbah 16:10 disyorkan, JPG/WebP/PNG <= 1MB; ditukar automatik ke WebP)."
+              - label: "Keterangan Imej (Alt Text)"
+                name: "imageAlt"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Penerangan ringkas poster untuk pembaca skrin (accessibility)."
+              - label: "Kata Kunci / Tags"
+                label_singular: "Tag"
+                name: "tags"
+                widget: "list"
+                required: false
+                hint: "Pilihan. Contoh: Workshops, Technical Skills, Industry."
+                field:
+                  label: "Tag"
+                  name: "tag"
+                  widget: "string"
+              - label: "Pautan Pendaftaran atau Info / Registration URL"
+                name: "registrationUrl"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Masukkan pautan penuh bermula dengan https:// (contoh: Google Form pendaftaran)."
+              - label: "Teks Butang Pautan / Button Label"
+                name: "registrationLabel"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Lalai kepada 'Register / Learn More' jika dibiarkan kosong."
+              - label: "Semat di Atas / Pin to Top"
+                name: "pinned"
+                widget: "boolean"
+                required: false
+                default: false
+                hint: "Aktifkan untuk memaparkan program penting ini di kedudukan paling atas."
+              - label: "Sembunyikan / Mod Draf"
+                name: "draft"
+                widget: "boolean"
+                required: false
+                default: false
+                hint: "Aktifkan untuk menyembunyikan program ini daripada laman web awam."
+
+  # 2. NEWS & ANNOUNCEMENTS (content/announcements.json -> items[])
+  - name: "announcements"
+    label: "Berita & Hebahan / Announcements"
+    description: "Siarkan pengumuman rasmi, pengambilan AJK, dan makluman terkini ELESCO."
+    files:
+      - name: "announcements_file"
+        label: "Senarai Berita & Hebahan (Announcements List)"
+        file: "content/announcements.json"
+        fields:
+          - label: "Senarai Hebahan / Announcement Items"
+            label_singular: "Hebahan"
+            name: "items"
+            widget: "list"
+            summary: "{{title}} ({{category}})"
+            minimize_collapsed: false
+            fields:
+              - label: "Tajuk Hebahan / Title"
+                name: "title"
+                widget: "string"
+                required: true
+                hint: "Tajuk utama pengumuman yang jelas dan ringkas."
+              - label: "Kategori / Category"
+                name: "category"
+                widget: "string"
+                required: true
+                hint: "Contoh: Announcement, Program Updates, Council Updates, Recruitment."
+              - label: "Ringkasan Utama / Summary"
+                name: "summary"
+                widget: "text"
+                required: true
+                hint: "Ringkasan utama yang dipaparkan terus pada kad pengumuman."
+              - label: "Label Tarikh / Date Label"
+                name: "dateLabel"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Contoh: Okt 2026, Current, atau Ongoing."
+              - label: "Butiran Tambahan / Extended Details"
+                name: "details"
+                widget: "text"
+                required: false
+                hint: "Pilihan. Perenggan tambahan di bawah ringkasan (pisahkan perenggan dengan baris baharu)."
+              - label: "Gambar Hebahan / Banner Image"
+                name: "image"
+                widget: "image"
+                required: false
+                hint: "Pilihan. Gambar sepanduk melintang (JPG/WebP/PNG <= 1MB; dioptimumkan automatik ke WebP)."
+              - label: "Keterangan Gambar (Alt Text)"
+                name: "imageAlt"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Penerangan ringkas gambar untuk pembaca skrin."
+              - label: "Pautan Luar / External Link URL"
+                name: "linkUrl"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Pautan penuh bermula dengan https:// untuk maklumat lanjut."
+              - label: "Teks Butang Pautan / Link Button Label"
+                name: "linkLabel"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Lalai kepada 'Read More' jika dibiarkan kosong."
+              - label: "Semat di Atas / Pin to Top"
+                name: "pinned"
+                widget: "boolean"
+                required: false
+                default: false
+                hint: "Aktifkan untuk meletakkan hebahan penting di barisan hadapan dengan lencana 'Pinned'."
+              - label: "Sembunyikan / Mod Draf"
+                name: "draft"
+                widget: "boolean"
+                required: false
+                default: false
+                hint: "Aktifkan untuk menyimpan sebagai draf tanpa dipaparkan kepada umum."
+
+  # 3. GALLERY (content/gallery.json -> albums[])
+  - name: "gallery"
+    label: "Galeri Aktiviti / Gallery"
+    description: "Arkib visual gambar program, bengkel, aktiviti komuniti, dan jaringan industri."
+    files:
+      - name: "gallery_file"
+        label: "Senarai Album Galeri (Gallery Albums)"
+        file: "content/gallery.json"
+        fields:
+          - label: "Album Galeri / Gallery Albums"
+            label_singular: "Album"
+            name: "albums"
+            widget: "list"
+            summary: "{{title}} ({{category}})"
+            minimize_collapsed: false
+            fields:
+              - label: "Tajuk Album / Album Title"
+                name: "title"
+                widget: "string"
+                required: true
+                hint: "Contoh: EPEXS 2026 Exhibition Highlights atau Technical Programs."
+              - label: "Kategori / Category"
+                name: "category"
+                widget: "string"
+                required: true
+                hint: "Contoh: Workshops & Learning, Student Community, Collaborations."
+              - label: "Kapsyen / Caption"
+                name: "caption"
+                widget: "text"
+                required: true
+                hint: "Penerangan ringkas mengenai aktiviti atau momen di dalam gambar/album."
+              - label: "Nama Program Berkaitan / Program Name"
+                name: "programName"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Contoh: EPEXS 2026 atau Industrial Visit."
+              - label: "Label Tarikh / Date Label"
+                name: "dateLabel"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Contoh: Jul 2026 atau Sesi 2026/2027."
+              - label: "Foto Utama / Cover Image"
+                name: "image"
+                widget: "image"
+                required: false
+                hint: "Pilihan. Muat naik foto aktiviti (nisbah 16:10 disyorkan, JPG/WebP/PNG <= 1MB). Jika kosong, corak grafik rasmi ELESCO dipaparkan."
+              - label: "Keterangan Foto (Alt Text)"
+                name: "imageAlt"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Penerangan foto untuk kebolehcapaian pembaca skrin."
+              - label: "Sembunyikan / Mod Draf"
+                name: "draft"
+                widget: "boolean"
+                required: false
+                default: false
+                hint: "Aktifkan untuk menyembunyikan album ini daripada paparan awam."
+
+  # 4. LEADERSHIP (content/leadership.json -> executiveCouncil[] & executiveCommittees[])
+  - name: "leadership"
+    label: "Kepimpinan Majlis / Leadership"
+    description: "Kemas kini barisan Majlis Tertinggi (Executive Council) dan Exco / Jawatankuasa Kerja (Executive Committees)."
+    files:
+      - name: "leadership_file"
+        label: "Struktur Kepimpinan ELESCO (Council & Committees)"
+        file: "content/leadership.json"
+        fields:
+          - label: "Majlis Tertinggi / Executive Council"
+            label_singular: "Jawatan Majlis Tertinggi"
+            name: "executiveCouncil"
+            widget: "list"
+            summary: "{{role}} — {{memberName}}"
+            minimize_collapsed: false
+            fields:
+              - label: "Jawatan / Role"
+                name: "role"
+                widget: "string"
+                required: true
+                hint: "Contoh: President, Vice President, Secretary, Treasurer."
+              - label: "Fokus Utama / Focus Area"
+                name: "focus"
+                widget: "string"
+                required: true
+                hint: "Contoh: Council Direction, Operations, Governance, Finance."
+              - label: "Ringkasan Peranan / Role Summary"
+                name: "summary"
+                widget: "text"
+                required: true
+                hint: "Penerangan tanggungjawab utama jawatan tersebut."
+              - label: "Nama Penyandang / Member Name"
+                name: "memberName"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Nama penuh penyandang jawatan bagi sesi semasa."
+              - label: "Sesi Kepimpinan / Session"
+                name: "session"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Contoh: 2026/2027."
+              - label: "Senarai Tanggungjawab / Responsibilities"
+                label_singular: "Tanggungjawab"
+                name: "responsibilities"
+                widget: "list"
+                required: false
+                hint: "Pilihan. Senarai bidang tugas ringkas (contoh: Strategic direction, Faculty communication)."
+                field:
+                  label: "Tanggungjawab"
+                  name: "responsibility"
+                  widget: "string"
+              - label: "Foto Profil / Profile Photo"
+                name: "photo"
+                widget: "image"
+                required: false
+                hint: "Pilihan. Foto potret bersaiz segi empat sama (JPG/WebP/PNG <= 1MB)."
+              - label: "Keterangan Foto (Alt Text)"
+                name: "photoAlt"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Contoh: Potret Presiden ELESCO."
+              - label: "Sembunyikan / Mod Draf"
+                name: "draft"
+                widget: "boolean"
+                required: false
+                default: false
+                hint: "Aktifkan untuk menyembunyikan rekod jawatan ini sementara waktu."
+
+          - label: "Exco & Jawatankuasa Kerja / Executive Committees"
+            label_singular: "Biro / Exco"
+            name: "executiveCommittees"
+            widget: "list"
+            summary: "{{name}} ({{category}})"
+            minimize_collapsed: false
+            fields:
+              - label: "Nama Biro atau Exco / Committee Name"
+                name: "name"
+                widget: "string"
+                required: true
+                hint: "Contoh: Media & Publicity, Technical, Welfare, Protocol."
+              - label: "Kategori Bidang / Category"
+                name: "category"
+                widget: "string"
+                required: true
+                hint: "Contoh: Communications, Engineering Development, Student Support."
+              - label: "Ringkasan Fungsi / Summary"
+                name: "summary"
+                widget: "text"
+                required: true
+                hint: "Penerangan skop tugas biro atau jawatankuasa."
+              - label: "Nama Ketua Exco / Lead Name"
+                name: "leadName"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Nama ketua biro/exco bagi sesi semasa."
+              - label: "Sesi Kepimpinan / Session"
+                name: "session"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Contoh: 2026/2027."
+              - label: "Foto atau Ikon Biro / Photo"
+                name: "photo"
+                widget: "image"
+                required: false
+                hint: "Pilihan. Foto ketua exco atau gambar mewakili biro (JPG/WebP/PNG <= 1MB)."
+              - label: "Keterangan Foto (Alt Text)"
+                name: "photoAlt"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Penerangan ringkas imej untuk pembaca skrin."
+              - label: "Sembunyikan / Mod Draf"
+                name: "draft"
+                widget: "boolean"
+                required: false
+                default: false
+                hint: "Aktifkan untuk menyembunyikan kad biro ini daripada paparan awam."
+
+  # 5. PARTNERS & COLLABORATIONS (content/partners.json -> items[])
+  - name: "partners"
+    label: "Rakan Strategik / Partners"
+    description: "Senarai institusi induk, badan profesional kejuruteraan, dan rakan kerjasama industri ELESCO."
+    files:
+      - name: "partners_file"
+        label: "Senarai Rakan Strategik (Partners List)"
+        file: "content/partners.json"
+        fields:
+          - label: "Senarai Rakan Kerjasama / Partner Items"
+            label_singular: "Rakan Kerjasama"
+            name: "items"
+            widget: "list"
+            summary: "{{name}} ({{category}})"
+            minimize_collapsed: false
+            fields:
+              - label: "Nama Organisasi / Partner Name"
+                name: "name"
+                widget: "string"
+                required: true
+                hint: "Contoh: Faculty of Engineering and Built Environment atau The Institution of Engineers, Malaysia."
+              - label: "Kategori Hubungan / Category"
+                name: "category"
+                widget: "string"
+                required: true
+                hint: "Contoh: Institutional Authority, Professional Engineering Institution, Industry Collaboration."
+              - label: "Penerangan Kerjasama / Description"
+                name: "description"
+                widget: "text"
+                required: true
+                hint: "Ringkasan peranan atau bentuk kerjasama organisasi dengan ELESCO."
+              - label: "Singkatan / Short Name"
+                name: "shortName"
+                widget: "string"
+                required: false
+                hint: "Pilihan. 2-4 aksara (contoh: FKAB, USIM, IEM) dipaparkan jika tiada logo dimuat naik."
+              - label: "Logo Organisasi / Partner Logo"
+                name: "logo"
+                widget: "image"
+                required: false
+                hint: "Pilihan. Muat naik logo rasmi (SVG/PNG/WebP <= 1MB). Jika kosong, lencana singkatan dipaparkan."
+              - label: "Keterangan Logo (Alt Text)"
+                name: "logoAlt"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Contoh: Logo rasmi IEM."
+              - label: "Laman Web Rasmi / Website URL"
+                name: "url"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Pautan penuh bermula dengan https:// (biarkan kosong jika tiada pautan)."
+              - label: "Teks Pautan / Link Label"
+                name: "urlLabel"
+                widget: "string"
+                required: false
+                hint: "Pilihan. Lalai kepada 'Visit website' jika dibiarkan kosong."
+              - label: "Sembunyikan / Mod Draf"
+                name: "draft"
+                widget: "boolean"
+                required: false
+                default: false
+                hint: "Aktifkan untuk menyembunyikan rekod ini daripada paparan awam."

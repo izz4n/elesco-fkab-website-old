@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "name": "Faculty of Engineering and Built Environment",
+      "shortName": "FKAB",
+      "category": "Institutional Authority",
+      "description": "FKAB provides the faculty-level academic and organizational foundation for ELESCO's student engineering leadership.",
+      "url": "https://fkab.usim.edu.my/"
+    },
+    {
+      "name": "Universiti Sains Islam Malaysia",
+      "shortName": "USIM",
+      "category": "University Foundation",
+      "description": "USIM anchors ELESCO's values-driven approach to knowledge, responsibility, ethics and service.",
+      "url": "https://www.usim.edu.my/"
+    },
+    {
+      "name": "The Institution of Engineers, Malaysia",
+      "shortName": "IEM",
+      "category": "Professional Engineering Institution",
+      "description": "Established in 1959, IEM is one of Malaysia's major professional engineering institutions and promotes advancement of the engineering profession.",
+      "url": "https://www.myiem.org.my/"
+    },
+    {
+      "name": "Future Industry Partners",
+      "shortName": "IP",
+      "category": "Industry Collaboration",
+      "description": "This record is reserved for future companies, sponsors and engineering organizations that collaborate with ELESCO programs.",
+      "url": ""
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "title": "Technical Workshops",
+      "category": "Skill Development",
+      "summary": "Hands-on sessions for electronics, embedded systems, software tools, laboratory readiness and practical engineering exposure.",
+      "tags": ["Workshops", "Technical Skills", "Engineering Tools"]
+    },
+    {
+      "title": "Technical Talks",
+      "category": "Professional Exposure",
+      "summary": "Knowledge-sharing sessions with lecturers, alumni, professional bodies and industry guests.",
+      "tags": ["Talks", "Career Exposure", "Industry Insight"]
+    },
+    {
+      "title": "Industrial Visits",
+      "category": "Industry Engagement",
+      "summary": "Visits and engagement programs that help students connect classroom knowledge with engineering practice.",
+      "tags": ["Industry", "Site Visits", "Professional Learning"]
+    },
+    {
+      "title": "Competitions",
+      "category": "Student Challenge",
+      "summary": "Engineering competitions and technical challenges that encourage teamwork, problem solving and confidence.",
+      "tags": ["Competition", "Teamwork", "Innovation"]
+    },
+    {
+      "title": "Engineering Outreach",
+      "category": "Community Impact",
+      "summary": "Programs that introduce engineering thinking, technology awareness and service-oriented learning to wider communities.",
+      "tags": ["Outreach", "Community", "Service"]
+    },
+    {
+      "title": "Community Programs",
+      "category": "Student Belonging",
+      "summary": "Activities that strengthen relationships, welfare, support and belonging among Electrical and Electronic Engineering students.",
+      "tags": ["Community", "Welfare", "Student Life"]
+    },
+    {
+      "title": "Leadership Programs",
+      "category": "Council Development",
+      "summary": "Internal and public-facing programs that build communication, responsibility, teamwork and student leadership.",
+      "tags": ["Leadership", "Professionalism", "Responsibility"]
+    },
+    {
+      "title": "Future EPEXS Activities",
+      "category": "Future Event Module",
+      "summary": "Prepared for future EPEXS-related exhibition and symposium activities while keeping ELESCO as the primary website identity.",
+      "tags": ["EPEXS", "Exhibition", "Symposium"]
+    }
+  ]
+}

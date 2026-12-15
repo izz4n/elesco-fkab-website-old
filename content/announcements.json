@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "title": "Official ELESCO Public Website",
+      "category": "Announcement",
+      "dateLabel": "Current",
+      "summary": "This website serves as ELESCO's official institutional platform for public information, activities, leadership and collaborations."
+    },
+    {
+      "title": "Programs & Activities Updates",
+      "category": "Program Updates",
+      "dateLabel": "Ongoing",
+      "summary": "Future committees can publish workshop notices, technical talks, industrial visit updates and community program highlights here."
+    },
+    {
+      "title": "Leadership Announcements",
+      "category": "Council Updates",
+      "dateLabel": "As needed",
+      "summary": "Use this area for council term updates, committee announcements and official student leadership notices."
+    }
+  ]
+}
